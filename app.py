@@ -54,7 +54,7 @@ with tab1:
                 Read this receipt or payment screenshot and extract the transaction details:
                 - date: in YYYY-MM-DD format (use {date.today()} if no date is visible).
                 - amount: total paid amount as a plain number (no ₹ or commas).
-                - category: pick strictly one from [Food & Dining, Groceries, Transport, Bills & Utilities, Shopping, Entertainment, Other].
+                - category: pick strictly one from [Food & Dining, Groceries, Transport, Bills & Utilities, Shopping, Entertainment, Hospital, Pharmacy, Other].
                 - note: store name, UPI recipient name, or main item purchased.
                 """
                 response = client.models.generate_content(
@@ -75,7 +75,7 @@ with tab2:
             exp_date = st.date_input("Date", value=date.today())
             amount = st.number_input("Amount (₹)", min_value=1.0, step=10.0, format="%.2f")
         with col2:
-            category = st.selectbox("Category", ["Food & Dining", "Groceries", "Transport", "Bills & Utilities", "Shopping", "Entertainment", "Other"])
+            category = st.selectbox("Category", ["Food & Dining", "Groceries", "Transport", "Bills & Utilities", "Shopping", "Entertainment", "Pharmacy", "Hospital", "Other"])
             note = st.text_input("Note", placeholder="e.g., Coffee, Auto fare")
         
         if st.form_submit_button("Save Expense", use_container_width=True):
